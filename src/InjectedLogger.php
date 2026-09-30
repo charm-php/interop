@@ -30,7 +30,7 @@ trait InjectedLogger {
                 $this->name = $name;
             }
 
-            public function log($level, $message, $context = []) {
+            public function log($level, $message, $context = []): void {
                 $message = self::interpolate($message, $context);
                 fwrite(STDERR, date('Y-m-d H:i:s')." [".$this->name."] [$level] $message\n");
             }
